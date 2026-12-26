@@ -1,0 +1,106 @@
+/* Desktop navbar styles. Mobile uses the StaggeredMenu component styles. */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  /* Full-bleed backdrop inside the globally padded page */
+  margin-inline: calc(var(--page-gutter) * -1);
+  padding-inline: var(--page-gutter);
+  background-color: color-mix(in srgb, var(--background) 84%, transparent);
+  /* border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent); */
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 5rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: 0;
+}
+
+.logoImage {
+  width: auto;
+  height: 3rem;
+}
+
+/* Jump links + CTA grouped and pushed to the right edge */
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+/* Segmented jump-link pill (outlined group with hairline dividers) */
+.navGroup {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--primary);
+  border-radius: 0;
+  background-color: var(--surface);
+}
+
+.navItem {
+  display: flex;
+}
+
+.navItem + .navItem {
+  border-left: 1px solid var(--primary);
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  padding-inline: 1.5rem;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--foreground);
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.navLink:hover {
+  background-color: var(--primary-tint);
+  color: var(--primary);
+}
+
+.navLink:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Soft cobalt CTA pill, matching the reference treatment */
+.cta {
+  height: 2.75rem;
+  padding: 0 1.5rem;
+  border-radius: 0;
+  border-color: var(--primary);
+  background-color: var(--primary-tint);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+}
+
+.cta:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}

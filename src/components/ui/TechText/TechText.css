@@ -1,0 +1,17 @@
+/* TechText — adapted from React Bits. Display-only: never an interaction target. */
+
+.tech-text {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tech-text-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,181 @@
+/* What We Build — Section 2. Blueprint cards with protruding corner crosshairs,
+   stacked with React Bits ScrollStack. */
+
+.section {
+  /* No overflow clipping here: ScrollStack pins card slots with position: sticky. */
+  padding-block: var(--section-space);
+  background-color: var(--background);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Section header: shared SectionHeading + one-line subtitle ---------- */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.subtitle {
+  max-width: 60rem;
+  margin: 0;
+}
+
+/* ---------- ScrollStack container ---------- */
+
+.stack {
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+/* ---------- Card shell (mobile-first: single column) ---------- */
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background-color: var(--surface);
+  color: var(--foreground);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.card:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+}
+
+/* Custom fallback card: Ice Cobalt tint + cobalt hairline */
+.cardFeatured {
+  border-color: var(--primary);
+  background-color: var(--primary-tint);
+}
+
+.cardFeatured:hover {
+  border-color: var(--primary-hover);
+}
+
+/* Protruding "+" registration marks on all four corners */
+.crosshair {
+  position: absolute;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--primary), var(--primary)),
+    linear-gradient(var(--primary), var(--primary));
+  background-position: center;
+  background-size: 100% 1px, 1px 100%;
+  background-repeat: no-repeat;
+}
+
+.crosshair[data-corner="tl"] {
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+
+.crosshair[data-corner="tr"] {
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+}
+
+.crosshair[data-corner="bl"] {
+  bottom: 0;
+  left: 0;
+  transform: translate(-50%, 50%);
+}
+
+.crosshair[data-corner="br"] {
+  bottom: 0;
+  right: 0;
+  transform: translate(50%, 50%);
+}
+
+/* ---------- Left column: illustration ---------- */
+
+.visual {
+  min-width: 0;
+}
+
+/* Intrinsic ratio comes from the Image width/height attributes; the frame keeps the
+   illustration flush with the column and adds a hairline so every mockup sits evenly. */
+.illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
+
+/* ---------- Right column: heading, description, action ---------- */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.25rem, 0.45vw + 1.1rem, 1.5rem); /* 20px → 24px */
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.description {
+  max-width: 34rem;
+  margin: 0.875rem 0 0;
+  color: var(--muted);
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(0.9375rem, 0.2vw + 0.9rem, 1rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.action {
+  display: flex;
+  padding-top: 1.5rem;
+}
+
+/* ---------- Desktop / tablet landscape: two-column split with hairline divider ---------- */
+
+@media (min-width: 820px) {
+  .card {
+    grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+    padding: 2rem;
+  }
+
+  .visual {
+    padding-right: clamp(1.25rem, 2.5vw, 2.5rem);
+  }
+
+  .content {
+    margin-top: 0;
+    padding-top: 0;
+    padding-left: clamp(1.25rem, 2.5vw, 2.5rem);
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+
+  .action {
+    margin-top: auto;
+    padding-top: 1.75rem;
+  }
+}

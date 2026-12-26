@@ -1,0 +1,492 @@
+/* Featured Work — Section 3. Flush filterable proof grid with protruding "+" corner
+   registration marks, 16:10 preview frames, stack pills, footer actions and a quiet
+   consult prompt. Cards only take the lighter Ice Cobalt wash on hover. */
+
+.section {
+  padding-block: var(--section-space);
+  background-color: var(--background);
+  background-image: url("/backgrounds/hero.svg");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header: shared SectionHeading ---------- */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  text-align: center;
+}
+
+/* ---------- Filter bar ---------- */
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.filter {
+  appearance: none;
+  padding: 0.625rem 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background-color: var(--background);
+  color: var(--muted);
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filter:hover {
+  border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+  color: var(--foreground);
+}
+
+.filterActive,
+.filterActive:hover {
+  border-color: var(--primary);
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+/* ---------- Project grid ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gridItem {
+  display: flex;
+  min-width: 0;
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Card ---------- */
+
+/* Cards sit flush: the -1px pull collapses adjacent 1px borders into one
+   hairline; hovering lifts the card's own z-index so its wash reads cleanly. */
+.card {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  width: calc(100% + 1px);
+  height: calc(100% + 1px);
+  margin: -1px 0 0 -1px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.card:hover,
+.card:focus-within {
+  z-index: 2;
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  background-color: var(--primary-tint);
+}
+
+/* Protruding "+" registration marks on all four corners */
+.crosshair {
+  position: absolute;
+  z-index: 1;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--primary), var(--primary)),
+    linear-gradient(var(--primary), var(--primary));
+  background-position: center;
+  background-size: 100% 1px, 1px 100%;
+  background-repeat: no-repeat;
+}
+
+/* +1px / -1px offsets centre each mark on the outer border corner */
+.crosshair[data-corner="tl"] {
+  top: -1px;
+  left: -1px;
+  transform: translate(-50%, -50%);
+}
+
+.crosshair[data-corner="tr"] {
+  top: -1px;
+  right: -1px;
+  transform: translate(50%, -50%);
+}
+
+.crosshair[data-corner="bl"] {
+  bottom: -1px;
+  left: -1px;
+  transform: translate(-50%, 50%);
+}
+
+.crosshair[data-corner="br"] {
+  bottom: -1px;
+  right: -1px;
+  transform: translate(50%, 50%);
+}
+
+/* Preview: fixed 16:10 frame so every card lines up before/after screenshots load */
+.preview {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.previewImage {
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Blueprint fallback frame: monogram + category until a screenshot exists */
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 65%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 65%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.fallbackMonogram {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px dashed color-mix(in srgb, var(--primary) 55%, var(--border));
+  background-color: var(--background);
+  color: var(--primary);
+  font-family: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.fallbackCategory {
+  margin-top: 0.375rem;
+  padding-inline: 1rem;
+  color: var(--foreground);
+  font-family: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.fallbackNote {
+  color: var(--muted);
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+/* Card body: tag, title, outcome copy, stack pills, footer actions */
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(1.125rem, 1.8vw, 1.5rem);
+}
+
+.tag {
+  align-self: flex-start;
+  padding: 0.3125rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
+  border-radius: 0;
+  background-color: var(--primary-tint);
+  color: var(--primary);
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0.75rem 0 0;
+  color: var(--foreground);
+  font-family: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.0625rem, 0.5vw + 0.95rem, 1.3125rem); /* 17px → 21px */
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+/* Lead line: the plain-English business outcome, read before any tech names. */
+.outcome {
+  margin: 0.625rem 0 0;
+  color: var(--foreground);
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* Tech stack is deliberately secondary: muted pills pushed to the card foot. */
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: auto 0 0;
+  padding: 1.125rem 0 0;
+  list-style: none;
+}
+
+.stackPill {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background-color: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.875rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Compact cobalt action, overriding the shared .btn padding through the module */
+.liveLink {
+  gap: 0.4375rem;
+  padding: 0.625rem 0.9375rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+}
+
+.liveIcon {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liveLink:hover .liveIcon {
+  transform: translate(0.125rem, -0.125rem);
+}
+
+.sourceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-shrink: 0;
+  padding: 0.5rem 0.25rem;
+  color: var(--muted);
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.sourceLink:hover {
+  color: var(--primary);
+}
+
+.sourceIcon {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  flex-shrink: 0;
+}
+
+/* ---------- Show more (All view starts with three cards) ---------- */
+
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.moreButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.75rem 1.375rem;
+  border: 1px solid var(--primary);
+  border-radius: 0;
+  background-color: var(--background);
+  color: var(--primary);
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.moreButton:hover {
+  border-color: var(--primary-hover);
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.moreIcon {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.moreButton:hover .moreIcon {
+  transform: rotate(90deg);
+}
+
+/* ---------- Quiet consultation prompt beneath the grid ---------- */
+
+.cta {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.ctaText {
+  max-width: 46rem;
+  margin: 0 auto;
+  color: var(--muted);
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  text-wrap: balance;
+}
+
+.ctaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition:
+    color 180ms ease,
+    text-decoration-color 180ms ease;
+}
+
+.ctaLink:hover {
+  color: var(--primary-hover);
+  text-decoration-color: var(--primary-hover);
+}
+
+.ctaIcon {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ctaLink:hover .ctaIcon {
+  transform: translateX(0.1875rem);
+}
+
+/* ---------- Entrance & reduced motion ---------- */
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card {
+  animation: cardIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter,
+  .card,
+  .moreButton,
+  .moreIcon,
+  .liveIcon,
+  .sourceLink,
+  .ctaLink,
+  .ctaIcon {
+    transition: none;
+  }
+
+  .card {
+    animation: none;
+  }
+
+  .liveLink:hover .liveIcon,
+  .moreButton:hover .moreIcon,
+  .ctaLink:hover .ctaIcon {
+    transform: none;
+  }
+}

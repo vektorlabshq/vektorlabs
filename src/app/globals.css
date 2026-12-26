@@ -1,0 +1,351 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Vektor Labs — Design Tokens
+   All colors live here. Components and sections must use these
+   tokens (or the generated Tailwind utilities), never raw hex.
+   ============================================================ */
+
+:root,
+[data-theme="light"] {
+  /* Color roles */
+  --background: #ffffff; /* Crisp Paper White — page canvas */
+  --surface: #f8fafc; /* Soft Mist Slate — cards, FAQ rows, inset panels */
+  --border: #e2e8f0; /* Cool Hairline — borders, dividers, navbar rule */
+  --foreground: #0b0f17; /* Deep Ink Slate — headings and body copy */
+  --muted: #475569; /* Muted Slate — captions, metadata, subheadings */
+  --primary: #2563eb; /* Royal Cobalt — CTAs, active tabs, selected pills */
+  --primary-hover: #1d4ed8; /* Deep Cobalt — hover & focus rings */
+  --primary-tint: #eff6ff; /* Ice Cobalt — highlights, badges, metric pills */
+  --on-primary: #ffffff; /* Text/icons placed on primary fills */
+
+  /* Fluid typography scale (mobile → desktop) */
+  --fs-display: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+  --fs-h1: clamp(2rem, 3.5vw + 0.75rem, 3.5rem);
+  --fs-h2: clamp(1.75rem, 2.5vw + 0.75rem, 2.75rem);
+  --fs-h3: clamp(1.375rem, 1.5vw + 0.5rem, 1.875rem);
+  --fs-h4: clamp(1.125rem, 1vw + 0.5rem, 1.375rem);
+  --fs-lead: clamp(0.9375rem, 0.75vw + 0.6rem, 1.25rem); /* 15px on phones → 20px on wide desktop */
+  --fs-body: 1rem;
+  --fs-body-sm: 0.875rem;
+  --fs-caption: 0.75rem;
+
+  /* Layout rhythm */
+  --section-max: 1400px;
+  --page-gutter: clamp(1rem, 2.5vw, 2rem);
+  --section-space: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+@theme inline {
+  /* Color utilities: bg-background, text-foreground, border-border, ... */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-tint: var(--primary-tint);
+  --color-on-primary: var(--on-primary);
+
+  /* Font families
+     Poppins: everything (font-sans / font-body)
+     Unbounded: headings only (font-display / font-heading) */
+  --font-sans: var(--font-poppins);
+  --font-body: var(--font-poppins);
+  --font-display: var(--font-unbounded);
+  --font-heading: var(--font-unbounded);
+
+  /* Typography utilities: text-display, text-h2, text-lead, ... */
+  --text-display: var(--fs-display);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 700;
+
+  --text-h1: var(--fs-h1);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h1--font-weight: 700;
+
+  --text-h2: var(--fs-h2);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 700;
+
+  --text-h3: var(--fs-h3);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.015em;
+  --text-h3--font-weight: 600;
+
+  --text-h4: var(--fs-h4);
+  --text-h4--line-height: 1.35;
+  --text-h4--letter-spacing: -0.01em;
+  --text-h4--font-weight: 600;
+
+  --text-lead: var(--fs-lead);
+  --text-lead--line-height: 1.65;
+  --text-lead--font-weight: 400;
+
+  --text-body: var(--fs-body);
+  --text-body--line-height: 1.7;
+  --text-body--font-weight: 400;
+
+  --text-body-sm: var(--fs-body-sm);
+  --text-body-sm--line-height: 1.65;
+
+  --text-caption: var(--fs-caption);
+  --text-caption--line-height: 1.5;
+  --text-caption--letter-spacing: 0.08em;
+  --text-caption--font-weight: 500;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--fs-body);
+    line-height: 1.7;
+    padding-inline: var(--page-gutter);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Headings use Unbounded; body/nav/buttons/UI stay in Poppins */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+    color: var(--foreground);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--on-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+/* ============================================================
+   Shared component / section primitives
+   Anything reused across components or sections belongs here.
+   One-off, component-specific styles go in a colocated
+   `Component.module.css` next to the `.tsx` file.
+   ============================================================ */
+
+@layer components {
+  /* Layout: max-width 1400px, centered. Horizontal padding comes from
+     the global body gutter so content never touches the viewport edge. */
+  .sectionwidth {
+    width: 100%;
+    max-width: var(--section-max);
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-block: var(--section-space);
+  }
+
+  .divider {
+    height: 1px;
+    border: 0;
+    background-color: var(--border);
+  }
+
+  /* Typography */
+  .heading-display {
+    font-family: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--fs-display);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--foreground);
+    text-wrap: balance;
+  }
+
+  .heading-1 {
+    font-family: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--fs-h1);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--foreground);
+    text-wrap: balance;
+  }
+
+  .heading-2 {
+    font-family: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+    text-wrap: balance;
+  }
+
+  .heading-3 {
+    font-family: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--fs-h3);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--foreground);
+    text-wrap: balance;
+  }
+
+  .heading-4 {
+    font-family: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--fs-h4);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--foreground);
+  }
+
+  .eyebrow {
+    font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--fs-caption);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .lead {
+    font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--fs-lead);
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  .body-text {
+    font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--fs-body);
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--foreground);
+  }
+
+  .body-small {
+    font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--fs-body-sm);
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .caption {
+    font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--fs-caption);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.5rem;
+    border: 1px solid transparent;
+    /* Square corners are a deliberate brand rule for every button. */
+    border-radius: 0;
+    font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--fs-body-sm);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  /* Large CTA size — hero and section-level actions */
+  .btn-lg {
+    min-height: 3.5rem;
+    padding: 1rem 1.75rem;
+    font-size: 0.9375rem;
+    letter-spacing: -0.01em;
+  }
+
+  .btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+
+  .btn-secondary {
+    background-color: var(--background);
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* Hook for TargetCursor: buttons, nav links and cards add this class
+     (the shared <Button> does it automatically) so the reticle locks onto them. */
+  .cursor-target {
+    cursor: pointer;
+  }
+
+  /* Surfaces & pills */
+  .card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0;
+    background-color: var(--primary-tint);
+    color: var(--primary);
+    font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+

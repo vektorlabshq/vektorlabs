@@ -1,0 +1,17 @@
+/* SnowCap — canvas snow drift that accumulates on top of its child and can be brushed off. */
+
+.snow-cap {
+  position: relative;
+  display: inline-flex;
+  vertical-align: top;
+}
+
+.snow-cap--block {
+  display: flex;
+}
+
+.snow-cap__canvas {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}

@@ -1,0 +1,55 @@
+/* SectionHeading — shared TechText heading: centered stacked lines, cobalt last line. */
+
+.heading {
+  width: 100%;
+  max-width: var(--heading-max-width, 64rem);
+  margin: var(--heading-mt, 0.25rem) auto 0;
+}
+
+.lines {
+  display: block;
+}
+
+/*
+ * Default section scale (restrained 2-line display size) lives here so every section
+ * heading stays identical. Callers can still size a one-off heading by setting
+ * `--line-h` / `--line-h-mobile` (and `--heading-max-width` / `--heading-mt`) on
+ * their own wrapper class — see the hero.
+ */
+.line {
+  display: block;
+  width: 100%;
+  height: var(--line-h, clamp(3.25rem, 4.6vw, 4.25rem));
+  color: var(--foreground);
+  font-family: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Last line carries the cobalt accent */
+.lineAccent {
+  color: var(--primary);
+}
+
+.lineMobile {
+  display: none;
+}
+
+.fallback {
+  display: block;
+}
+
+/* Phones: shorter line boxes and the phone-specific line breaks */
+@media (max-width: 767px) {
+  .line {
+    height: var(--line-h-mobile, clamp(1.875rem, 8vw, 2.25rem));
+  }
+
+  .lineDesktop {
+    display: none;
+  }
+
+  .lineMobile {
+    display: block;
+  }
+}

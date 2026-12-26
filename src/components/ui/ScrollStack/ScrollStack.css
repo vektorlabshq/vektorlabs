@@ -1,0 +1,59 @@
+/* ScrollStack — adapted from React Bits, mapped onto the Vektor Labs theme tokens. */
+
+.scroll-stack {
+  position: relative;
+  width: 100%;
+}
+
+.scroll-stack--contained {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.scroll-stack__inner {
+  position: relative;
+  padding-inline: 0;
+}
+
+.scroll-stack__slot {
+  position: sticky;
+}
+
+.scroll-stack-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+/* Depth veil: washes cards that slip behind the top of the deck toward the page canvas. */
+.scroll-stack-card__shade {
+  position: absolute;
+  inset: 0;
+  background-color: var(--background);
+  opacity: var(--scroll-stack-dim, 0);
+  pointer-events: none;
+}
+
+/* Reduced motion: no pinning, transforms or depth veil — cards become a plain list. */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-stack__slot {
+    position: relative;
+    top: auto !important;
+  }
+
+  .scroll-stack-card {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .scroll-stack-card__shade {
+    display: none;
+  }
+
+  .scroll-stack__end {
+    height: 0 !important;
+  }
+}

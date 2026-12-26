@@ -1,0 +1,104 @@
+/* Hero — centered rotating headline, subtext and CTA row over the fluted hero.svg backdrop. */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - 5rem); /* first viewport minus the in-flow desktop navbar */
+  margin-inline: calc(var(--page-gutter) * -1);
+  padding-inline: var(--page-gutter);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  overflow: clip;
+  background-color: var(--background);
+}
+
+/* Full-bleed fluted-glass artwork */
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("/backgrounds/hero.svg");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  pointer-events: none;
+}
+
+/* Dissolve the stripes into the page below */
+.background::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 30%;
+  background-image: linear-gradient(to bottom, transparent, var(--background));
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+/*
+ * Hero-only display scale. Section headings use the SectionHeading defaults;
+ * these custom properties win over the shared rules regardless of stylesheet order.
+ */
+.headline {
+  --line-h: clamp(4rem, 6.8vw, 6.5rem);
+  --line-h-mobile: clamp(2.45rem, 8.6vw, 3.25rem);
+  --heading-max-width: 74rem;
+  --heading-mt: 0;
+}
+
+.subtext {
+  max-width: 46rem;
+  margin-top: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+
+/* Review-platform trust strip between the subtext and the CTAs */
+.trust {
+  display: block;
+  width: auto;
+  height: clamp(1.5rem, 2.4vw, 1.875rem);
+  max-width: 100%;
+  margin-top: clamp(1.5rem, 2.8vw, 2.25rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1rem;
+  width: 100%;
+  margin-top: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+
+/* Phones: stack full-width buttons */
+@media (max-width: 560px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 22rem;
+  }
+}
+
+/* Tablet & desktop: three equal-width CTAs, matching the wireframe row */
+@media (min-width: 900px) {
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 56rem;
+  }
+}
+
+/* Below the desktop navbar (lg) the mobile panel header overlays the hero */
+@media (max-width: 1023px) {
+  .hero {
+    min-height: 100svh;
+    padding-top: 6.5rem;
+  }
+}
+
