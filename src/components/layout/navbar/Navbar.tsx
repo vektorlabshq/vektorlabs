@@ -19,7 +19,7 @@ const MOBILE_MENU_ITEMS = [
   { label: "Contact", ariaLabel: "Go to the contact section", link: "/#contact" },
   {
     label: "Book a Call",
-    ariaLabel: "Book a free 15-minute call",
+    ariaLabel: "Book a free 30-minute call",
     link: CONTACT_INFO.bookingUrl,
     dataCalLink: CONTACT_INFO.calLink,
     dataCalConfig: CAL_MODAL_CONFIG,
@@ -62,7 +62,7 @@ export function Navbar() {
               data-cal-link={CONTACT_INFO.calLink}
               data-cal-config={CAL_MODAL_CONFIG}
             >
-              Book 15-Min Call
+              Book 30-Min Call
             </a>
           </nav>
         </div>

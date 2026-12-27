@@ -15,7 +15,7 @@ interface HeroCta {
 
 const HERO_CTAS: readonly HeroCta[] = [
   {
-    label: "Book a Free 15-Min Audit",
+    label: "Book a Free 30-Min Audit",
     href: CONTACT_INFO.bookingUrl,
     variant: "primary",
     cursorLabel: "Book a call",

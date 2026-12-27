@@ -212,7 +212,7 @@ const QUICK_LINKS = [
 
 /**
  * Consultation CTA (Section 6 + contact anchor). A blueprint-framed split panel:
- * the left half explains the free 15-minute call and offers direct contact
+ * the left half explains the free 30-minute call and offers direct contact
  * channels from `CONTACT_INFO`; the right half is a borderless fill-in-the-blank
  * note that validates, submits to an optional endpoint, or opens a mailto draft,
  * then swaps into a confirmation note.
@@ -335,7 +335,7 @@ export function ConsultationCtaSection() {
             </h2>
 
             <p className={styles.copy}>
-              Book a free 15-minute consultation. If a new build or rebuild isn&apos;t the right
+              Book a free 30-minute consultation. If a new build or rebuild isn&apos;t the right
               move yet, we&apos;ll tell you honestly&mdash;and if it is, we&apos;ll map out the
               cleanest path forward.
             </p>
@@ -349,7 +349,7 @@ export function ConsultationCtaSection() {
                 data-cal-link={CONTACT_INFO.calLink}
                 data-cal-config={CAL_MODAL_CONFIG}
               >
-                Book a Free 15-Min Call
+                Book a Free 30-Min Call
               </Button>
             </div>
 
@@ -387,7 +387,7 @@ export function ConsultationCtaSection() {
                 {result.mode === "endpoint" ? (
                   <p className={styles.confirmText}>
                     Your note is on its way to Vektor Labs. I&apos;ll get back to you at{" "}
-                    <strong>{result.contact}</strong> to set up your free 15-minute consultation.
+                    <strong>{result.contact}</strong> to set up your free 30-minute consultation.
                   </p>
                 ) : (
                   <p className={styles.confirmText}>
@@ -396,7 +396,7 @@ export function ConsultationCtaSection() {
                     <a href={CONTACT_INFO.emailHref} className="cursor-target">
                       {CONTACT_INFO.email}
                     </a>{" "}
-                    directly and I&apos;ll reply to set up your free 15-minute consultation.
+                    directly and I&apos;ll reply to set up your free 30-minute consultation.
                   </p>
                 )}
 

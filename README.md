@@ -17,7 +17,7 @@ Copy `.env.example` to `.env.local` and adjust as needed (`.env.local` is git-ig
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
-| `NEXT_PUBLIC_CAL_BOOKING_URL` | Live Cal.com booking page used by every booking button (`href`) and by the desktop popup modal (its event slug is taken from the URL path, e.g. `vektorlabs/15-min-meet`). | `https://cal.com/vektorlabs/15-min-meet` |
+| `NEXT_PUBLIC_CAL_BOOKING_URL` | Live Cal.com booking page used by every booking button (`href`) and by the desktop popup modal (its event slug is taken from the URL path, e.g. `vektorlabs/meet`). | `https://cal.com/vektorlabs/meet` |
 
 ## Styling Conventions
 

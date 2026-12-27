@@ -32,7 +32,7 @@ export interface ContactInfo {
  * (see `.env.example`) to change where every booking button points without
  * touching code. Falls back to the live page if the variable is missing.
  */
-const DEFAULT_CAL_BOOKING_URL = "https://cal.com/vektorlabs/15-min-meet";
+const DEFAULT_CAL_BOOKING_URL = "https://cal.com/vektorlabs/meet";
 
 function resolveBookingUrl(raw: string | undefined): string {
   const value = raw?.trim();
@@ -41,7 +41,7 @@ function resolveBookingUrl(raw: string | undefined): string {
   return /^https?:\/\//i.test(value) ? value : `https://${value}`;
 }
 
-/** Event slug for the embed modal (`data-cal-link`), e.g. "vektorlabs/15-min-meet". */
+/** Event slug for the embed modal (`data-cal-link`), e.g. "vektorlabs/meet". */
 function calLinkFromBookingUrl(bookingUrl: string): string {
   try {
     return new URL(bookingUrl).pathname.replace(/^\/+|\/+$/g, "");
@@ -51,7 +51,7 @@ function calLinkFromBookingUrl(bookingUrl: string): string {
 }
 
 const CAL_BOOKING_URL = resolveBookingUrl(process.env.NEXT_PUBLIC_CAL_BOOKING_URL);
-const CAL_LINK = calLinkFromBookingUrl(CAL_BOOKING_URL) || "vektorlabs/15-min-meet";
+const CAL_LINK = calLinkFromBookingUrl(CAL_BOOKING_URL) || "vektorlabs/meet";
 
 export const CONTACT_INFO: ContactInfo = {
   brandName: "Vektor Labs",
